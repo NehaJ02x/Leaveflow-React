@@ -1,0 +1,66 @@
+.attendance-section {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.attendance-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.att-icon {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.attendance-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.attendance-months {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.month-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.month-name {
+  font-size: 13px;
+  font-weight: 600;
+  width: 36px;
+  color: var(--text-secondary);
+}
+
+.month-bar-container {
+  flex: 1;
+  height: 8px;
+  background: var(--bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.month-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+
+.month-percent {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  width: 36px;
+  text-align: right;
+}

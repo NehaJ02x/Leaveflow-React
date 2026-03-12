@@ -1,0 +1,385 @@
+/* ===== Clock Cards Row ===== */
+.clock-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* ===== Action Buttons ===== */
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255,255,255,0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.action-btn:hover::after { opacity: 1; }
+.action-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+.action-btn:active { transform: translateY(0); }
+
+.btn-green { background: linear-gradient(135deg, #10b981, #059669); }
+.btn-red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.btn-yellow { background: linear-gradient(135deg, #f59e0b, #d97706); color: #1e293b; }
+.btn-purple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.btn-orange { background: linear-gradient(135deg, #f97316, #ea580c); }
+.btn-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text-primary);
+}
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); box-shadow: none; }
+
+/* ===== Clock Status ===== */
+.clock-status-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 10px;
+  background: var(--bg);
+  border-radius: 8px;
+  justify-content: center;
+}
+
+.clock-status-info.muted { color: var(--text-muted); }
+.clock-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+.clock-status-dot.active { background: var(--success); }
+
+/* ===== Timer ===== */
+.timer-display-large {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.timer-value {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+  display: block;
+  line-height: 1;
+}
+
+.timer-value.running { color: var(--primary); }
+
+.timer-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.timer-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.timer-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 3px;
+  transition: width 1s linear;
+}
+
+.timer-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===== Attendance Stats ===== */
+.attendance-stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.att-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.att-stat-num {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.att-stat-num.green { color: var(--success); }
+.att-stat-num.red { color: var(--danger); }
+.att-stat-num.yellow { color: var(--warning); }
+
+.att-stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.att-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.att-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--success), var(--primary));
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+
+/* ===== Status ===== */
+.status-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.status-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-working { background: #dcfce7; color: #16a34a; }
+.status-working .status-pulse-dot { background: #16a34a; animation: pulse 2s infinite; }
+.status-break { background: #fef3c7; color: #d97706; }
+.status-break .status-pulse-dot { background: #d97706; animation: pulse 1.5s infinite; }
+.status-offline { background: var(--bg); color: var(--text-muted); }
+.status-offline .status-pulse-dot { background: var(--text-muted); }
+
+[data-theme="dark"] .status-working { background: #052e16; }
+[data-theme="dark"] .status-break { background: #451a03; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* ===== Timeline ===== */
+.status-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 4px;
+}
+
+.timeline-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  position: relative;
+}
+
+.timeline-entry:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 22px;
+  bottom: -8px;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border: 2px solid;
+}
+
+.timeline-success .timeline-dot { border-color: var(--success); background: #dcfce7; }
+.timeline-warning .timeline-dot { border-color: var(--warning); background: #fef3c7; }
+.timeline-danger .timeline-dot { border-color: var(--danger); background: #fee2e2; }
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-action {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.timeline-time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ===== Team List ===== */
+.team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.team-member:hover {
+  transform: translateX(4px);
+}
+
+.team-member-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #818cf8);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.team-member-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.team-member-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.team-member-role {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.team-member-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.team-status-green { background: #dcfce7; color: #16a34a; }
+.team-status-red { background: #fee2e2; color: #dc2626; }
+.team-status-blue { background: #dbeafe; color: #2563eb; }
+
+[data-theme="dark"] .team-status-green { background: #052e16; }
+[data-theme="dark"] .team-status-red { background: #450a0a; }
+[data-theme="dark"] .team-status-blue { background: #172554; }
+
+/* ===== Leave Balance ===== */
+.leave-balance-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.leave-balance-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.leave-balance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.leave-balance-type {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.leave-balance-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.leave-balance-bar {
+  width: 100%;
+  height: 5px;
+  background: var(--bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.leave-balance-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+  border-radius: 3px;
+  transition: width 0.8s ease;
+}
+
+/* ===== Card Description ===== */
+.card-description {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .clock-cards-row {
+    grid-template-columns: 1fr;
+  }
+}

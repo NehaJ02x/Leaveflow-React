@@ -1,0 +1,193 @@
+.today-schedule-card {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-radius: var(--radius);
+  padding: 24px;
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.today-schedule-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.schedule-icon {
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+.today-schedule-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.today-schedule-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.today-day {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.today-time {
+  font-size: 16px;
+  opacity: 0.9;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.today-hours {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Modal */
+.timetable-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  animation: overlayFade 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+@keyframes overlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.timetable-modal {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 520px;
+  box-shadow: var(--shadow-lg);
+  animation: modalSlide 0.25s ease;
+}
+
+@keyframes modalSlide {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.timetable-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timetable-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary);
+  font-size: 18px;
+}
+
+.timetable-title h2 {
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+.timetable-close {
+  background: var(--bg);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 18px;
+  transition: var(--transition);
+}
+
+.timetable-close:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.timetable-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 6px 0 20px;
+}
+
+.timetable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timetable-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  transition: var(--transition);
+  position: relative;
+}
+
+.timetable-row:hover {
+  transform: translateX(4px);
+}
+
+.timetable-row.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+}
+
+.timetable-row.off {
+  opacity: 0.6;
+}
+
+.timetable-day {
+  font-weight: 600;
+  font-size: 14px;
+  width: 110px;
+}
+
+.timetable-time {
+  flex: 1;
+  font-size: 14px;
+}
+
+.timetable-hours {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.today-badge {
+  position: absolute;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.timetable-footer {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.timetable-footer strong {
+  color: var(--primary);
+}
